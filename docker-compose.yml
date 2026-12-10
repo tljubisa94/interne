@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: msta
+      POSTGRES_PASSWORD: msta
+      POSTGRES_DB: msta
+    ports:
+      - "5432:5432"
+    volumes:
+      - msta_pgdata:/var/lib/postgresql/data
+
+volumes:
+  msta_pgdata:

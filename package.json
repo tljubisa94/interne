@@ -1,0 +1,13 @@
+{
+  "name": "ms-ta",
+  "private": true,
+  "packageManager": "pnpm@11.8.0",
+  "scripts": {
+    "dev:api": "pnpm --filter @ms-ta/api start:dev",
+    "dev:web": "pnpm --filter @ms-ta/web dev",
+    "build": "pnpm --filter @ms-ta/shared build && pnpm --filter @ms-ta/api build && pnpm --filter @ms-ta/web build",
+    "db:migrate": "pnpm --filter @ms-ta/api prisma:migrate",
+    "db:seed": "pnpm --filter @ms-ta/api prisma:seed",
+    "db:import-legacy": "pnpm --filter @ms-ta/api import:legacy"
+  }
+}
